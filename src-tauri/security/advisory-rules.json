@@ -1,0 +1,94 @@
+{
+  "rules": [
+    {
+      "id": "TELNET-EXPOSURE",
+      "title": "Telnet service exposed",
+      "severity": "critical",
+      "enabled": true,
+      "summary": "Telnet transmits credentials in cleartext and should not remain enabled on modern networks.",
+      "recommendation": "Disable Telnet and replace it with SSH or a vendor-supported secure management interface.",
+      "references": [
+        "https://www.cisa.gov/news-events/cybersecurity-advisories"
+      ],
+      "conditions": {
+        "portsAny": [23],
+        "versionContainsAny": [],
+        "productContainsAny": []
+      }
+    },
+    {
+      "id": "SMB-ATTACK-SURFACE",
+      "title": "SMB management surface detected",
+      "severity": "high",
+      "enabled": true,
+      "summary": "SMB should be segmented and patched because it remains a common lateral-movement target.",
+      "recommendation": "Limit SMB to trusted admin/workstation segments and verify current patch level.",
+      "references": [
+        "https://learn.microsoft.com/windows-server/storage/file-server/troubleshoot/detect-enable-and-disable-smbv1-v2-v3"
+      ],
+      "conditions": {
+        "portsAny": [445],
+        "versionContainsAny": [],
+        "productContainsAny": []
+      }
+    },
+    {
+      "id": "CVE-2018-15473",
+      "title": "Possible OpenSSH user enumeration exposure",
+      "severity": "high",
+      "enabled": true,
+      "summary": "Older OpenSSH builds can allow username enumeration if the detected banner matches an affected version.",
+      "recommendation": "Upgrade OpenSSH to 7.7+ or the vendor-patched release and verify hardening policy.",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2018-15473"
+      ],
+      "conditions": {
+        "portsAny": [22],
+        "versionContainsAny": [
+          "openssh_5",
+          "openssh_6",
+          "openssh_7.0",
+          "openssh_7.1",
+          "openssh_7.2",
+          "openssh_7.3",
+          "openssh_7.4",
+          "openssh_7.5",
+          "openssh_7.6"
+        ],
+        "productContainsAny": []
+      }
+    },
+    {
+      "id": "CVE-2019-15107",
+      "title": "Possible legacy Webmin MiniServ exposure",
+      "severity": "critical",
+      "enabled": true,
+      "summary": "If the detected MiniServ banner belongs to an affected Webmin release, unauthenticated compromise may be possible.",
+      "recommendation": "Upgrade Webmin immediately and restrict the admin interface to trusted management hosts.",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2019-15107"
+      ],
+      "conditions": {
+        "portsAny": [80, 443, 8080, 8443],
+        "versionContainsAny": ["miniserv/1.8", "miniserv/1.9"],
+        "productContainsAny": []
+      }
+    },
+    {
+      "id": "CVE-2017-17562",
+      "title": "Potential GoAhead embedded web server risk",
+      "severity": "high",
+      "enabled": true,
+      "summary": "Older GoAhead deployments have a history of remote code execution issues in embedded devices.",
+      "recommendation": "Check the device firmware for the bundled web server version and apply vendor updates.",
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2017-17562"
+      ],
+      "conditions": {
+        "portsAny": [80, 443, 8080, 8443],
+        "versionContainsAny": [],
+        "productContainsAny": ["goahead"]
+      }
+    }
+  ]
+}

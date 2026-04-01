@@ -1,0 +1,27 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="900" rx="36" fill="#07111F"/>
+  <rect x="36" y="36" width="288" height="828" rx="28" fill="#0B1B2E" stroke="#1E3147"/>
+  <rect x="360" y="36" width="1204" height="108" rx="28" fill="#0B1B2E" stroke="#1E3147"/>
+  <rect x="360" y="180" width="1204" height="684" rx="28" fill="#091424" stroke="#1E3147"/>
+  <rect x="392" y="216" width="268" height="146" rx="24" fill="#10263F"/>
+  <rect x="680" y="216" width="268" height="146" rx="24" fill="#10263F"/>
+  <rect x="968" y="216" width="268" height="146" rx="24" fill="#10263F"/>
+  <rect x="1256" y="216" width="268" height="146" rx="24" fill="#10263F"/>
+  <rect x="392" y="392" width="734" height="440" rx="28" fill="#10263F"/>
+  <rect x="1148" y="392" width="376" height="210" rx="28" fill="#10263F"/>
+  <rect x="1148" y="622" width="376" height="210" rx="28" fill="#10263F"/>
+  <path d="M438 709C511 620 561 547 640 547C730 547 736 716 823 716C893 716 930 581 1015 581C1052 581 1080 610 1080 610" stroke="#58B4FF" stroke-width="8" stroke-linecap="round"/>
+  <path d="M438 736C500 736 540 654 610 654C690 654 747 768 809 768C877 768 932 681 1007 681C1045 681 1071 700 1080 709" stroke="#8AF8C9" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="147" cy="171" r="18" fill="#58B4FF"/>
+  <circle cx="147" cy="245" r="18" fill="#8AF8C9"/>
+  <circle cx="147" cy="319" r="18" fill="#FBBF24"/>
+  <rect x="190" y="154" width="92" height="12" rx="6" fill="#E5EEFB" fill-opacity="0.92"/>
+  <rect x="190" y="172" width="64" height="10" rx="5" fill="#8DA3BF" fill-opacity="0.9"/>
+  <rect x="190" y="228" width="108" height="12" rx="6" fill="#E5EEFB" fill-opacity="0.92"/>
+  <rect x="190" y="246" width="70" height="10" rx="5" fill="#8DA3BF" fill-opacity="0.9"/>
+  <rect x="190" y="302" width="84" height="12" rx="6" fill="#E5EEFB" fill-opacity="0.92"/>
+  <rect x="190" y="320" width="58" height="10" rx="5" fill="#8DA3BF" fill-opacity="0.9"/>
+  <text x="84" y="103" fill="#E5EEFB" font-family="Segoe UI, sans-serif" font-size="32" font-weight="700">PulseLAN</text>
+  <text x="401" y="102" fill="#E5EEFB" font-family="Segoe UI, sans-serif" font-size="34" font-weight="700">Own the network you administer</text>
+  <text x="402" y="128" fill="#8DA3BF" font-family="Segoe UI, sans-serif" font-size="18">Premium local-first dashboard for device discovery, traffic metadata, and topology hints.</text>
+</svg>
