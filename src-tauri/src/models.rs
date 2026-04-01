@@ -174,6 +174,9 @@ pub struct CaptureStatus {
     pub can_capture: bool,
     pub demo_mode_reason: Option<String>,
     pub router_flow_configured: bool,
+    pub ntopng_connected: bool,
+    pub ntopng_state: String,
+    pub ntopng_message: String,
     pub message: String,
 }
 
@@ -320,4 +323,35 @@ pub struct RuleValidationReport {
     pub duplicate_ids: Vec<String>,
     pub errors: Vec<String>,
     pub warnings: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct NtopngConfigInput {
+    pub enabled: bool,
+    pub base_url: String,
+    pub username: String,
+    pub password: String,
+    pub selected_ifid: Option<String>,
+    pub polling_interval_seconds: u64,
+    pub verify_tls: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct NtopngInterfaceSummary {
+    pub ifid: String,
+    pub name: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct NtopngStatus {
+    pub configured: bool,
+    pub connected: bool,
+    pub state: String,
+    pub message: String,
+    pub selected_ifid: Option<String>,
+    pub polling_interval_seconds: u64,
+    pub last_poll_iso: Option<String>,
 }

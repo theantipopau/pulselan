@@ -6,6 +6,8 @@ import { DevicesPage } from '../pages/DevicesPage';
 import { TopologyPage } from '../pages/TopologyPage';
 import { VulnerabilitiesPage } from '../pages/VulnerabilitiesPage';
 import { ScanHistoryPage } from '../pages/ScanHistoryPage';
+import { AlertsPage } from '../pages/AlertsPage';
+import { SettingsPage } from '../pages/SettingsPage';
 import { PlaceholderPage } from '../pages/PlaceholderPage';
 
 export function App() {
@@ -34,11 +36,11 @@ export function App() {
       case 'speed-tests':
         return <PlaceholderPage title="Speed tests" description="Host-based speed tests, historical comparisons, and capacity-aware optimisation guidance are scaffolded for the next stage." />;
       case 'alerts':
-        return <PlaceholderPage title="Alert centre" description="Alert history, severity triage, and acknowledgement flows are wired into the data model and ready for expansion." />;
+        return <AlertsPage bootstrap={store.bootstrap} />;
       case 'history':
         return <ScanHistoryPage />;
       case 'settings':
-        return <PlaceholderPage title="Settings and capture permissions" description="Interface selection, Npcap guidance, retention policy, and router integrations are represented in the backend bootstrap and settings cards." />;
+        return <SettingsPage bootstrap={store.bootstrap} />;
       default:
         return null;
     }

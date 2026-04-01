@@ -7,10 +7,12 @@ use crate::analytics::{demo_insights, demo_protocol_share};
 use crate::capture::{detect_capture_status, enumerate_interfaces};
 use crate::discovery::{demo_devices, run_live_discovery};
 use crate::flows::demo_traffic_history;
+use crate::flows::ntopng;
 use crate::discovery::merge::merge_inventory;
 use crate::models::{
     ActiveScanOptions, ActiveScanReport, ActiveScanTarget, AppBootstrap, DashboardSnapshot,
-    MonitorMode, RuleReloadResult, RuleValidationReport, ScanHistoryEntry, ScanHistorySummary,
+    MonitorMode, NtopngConfigInput, NtopngInterfaceSummary, NtopngStatus, RuleReloadResult,
+    RuleValidationReport, ScanHistoryEntry, ScanHistorySummary,
 };
 use crate::security::{reload_advisory_rules_dev, run_active_port_scan, validate_advisory_rules_json};
 use crate::speedtest::demo_speed_tests;
@@ -65,6 +67,26 @@ pub fn delete_scan_history_entry_by_id(id: String) -> Result<(), String> {
     delete_scan_history_entry(&id)
 }
 
+#[tauri::command]
+pub fn test_ntopng_connection(config: NtopngConfigInput) -> Result<NtopngStatus, String> {
+    ntopng::test_connection_with_config(&config)
+}
+
+#[tauri::command]
+pub fn list_ntopng_interfaces() -> Result<Vec<NtopngInterfaceSummary>, String> {
+    ntopng::list_interfaces()
+}
+
+#[tauri::command]
+pub fn save_ntopng_config(config: NtopngConfigInput) -> Result<NtopngStatus, String> {
+    ntopng::save_config(config)
+}
+
+#[tauri::command]
+pub fn get_ntopng_status() -> Result<NtopngStatus, String> {
+    Ok(ntopng::current_status())
+}
+
 fn build_bootstrap() -> Result<AppBootstrap, String> {
     let capture_status = detect_capture_status();
     let interfaces = enumerate_interfaces();
@@ -111,6 +133,10 @@ fn build_bootstrap() -> Result<AppBootstrap, String> {
         topology_nodes,
         topology_edges,
     };
+
+    let mut capture_status = capture_status;
+    let mut snapshot = snapshot;
+    ntopng::apply_overlay(&mut snapshot, &mut capture_status);
 
     Ok(AppBootstrap {
         snapshot,

@@ -18,6 +18,9 @@ pub fn detect_capture_status() -> CaptureStatus {
             "Install Npcap on Windows to enable live metadata capture. Payload inspection remains disabled by default.".to_string()
         }),
         router_flow_configured: false,
+        ntopng_connected: false,
+        ntopng_state: "disconnected".to_string(),
+        ntopng_message: "ntopng is not configured.".to_string(),
         message,
     }
 }

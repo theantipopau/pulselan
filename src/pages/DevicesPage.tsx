@@ -18,6 +18,9 @@ export function DevicesPage({ bootstrap }: DevicesPageProps) {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="metric-label">Discovery coverage</div>
             <div className="flex flex-wrap items-center gap-2">
+              <span className={`rounded-full border px-3 py-1 text-[11px] uppercase tracking-[0.2em] ${bootstrap.captureStatus.ntopngConnected ? 'border-cyan-300/40 bg-cyan-400/15 text-cyan-100' : 'border-line bg-white/5 text-muted'}`}>
+                {bootstrap.captureStatus.ntopngConnected ? 'Live (ntopng)' : 'Traffic: PulseLAN only'}
+              </span>
               <span className={`rounded-full border px-3 py-1 text-[11px] uppercase tracking-[0.2em] ${bootstrap.snapshot.inventoryMode === 'live' ? 'border-emerald-400/40 bg-emerald-400/10 text-emerald-200' : 'border-amber-400/40 bg-amber-400/10 text-amber-100'}`}>
                 {bootstrap.snapshot.inventoryMode === 'live' ? 'Live inventory' : 'Demo inventory'}
               </span>

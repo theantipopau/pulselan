@@ -5,6 +5,9 @@ import type {
   ActiveScanReport,
   ActiveScanTarget,
   AppBootstrap,
+  NtopngConfigInput,
+  NtopngInterfaceSummary,
+  NtopngStatus,
   RuleReloadResult,
   RuleValidationReport,
   ScanHistoryEntry,
@@ -81,6 +84,59 @@ export async function validateAdvisoryRules(content: string): Promise<RuleValida
   }
 
   return invoke<RuleValidationReport>('validate_advisory_rules', { content });
+}
+
+// ── ntopng integration ───────────────────────────────────────────────────────
+
+export async function testNtopngConnection(config: NtopngConfigInput): Promise<NtopngStatus> {
+  if (!isTauriRuntime()) {
+    return {
+      configured: false,
+      connected: false,
+      state: 'disconnected',
+      message: 'ntopng connection tests are only available in the Tauri desktop runtime.',
+      pollingIntervalSeconds: config.pollingIntervalSeconds,
+    };
+  }
+
+  return invoke<NtopngStatus>('test_ntopng_connection', { config });
+}
+
+export async function listNtopngInterfaces(): Promise<NtopngInterfaceSummary[]> {
+  if (!isTauriRuntime()) {
+    return [];
+  }
+
+  return invoke<NtopngInterfaceSummary[]>('list_ntopng_interfaces');
+}
+
+export async function saveNtopngConfig(config: NtopngConfigInput): Promise<NtopngStatus> {
+  if (!isTauriRuntime()) {
+    return {
+      configured: config.enabled,
+      connected: false,
+      state: 'disconnected',
+      message: 'ntopng config can only be applied in the Tauri desktop runtime.',
+      selectedIfid: config.selectedIfid,
+      pollingIntervalSeconds: config.pollingIntervalSeconds,
+    };
+  }
+
+  return invoke<NtopngStatus>('save_ntopng_config', { config });
+}
+
+export async function getNtopngStatus(): Promise<NtopngStatus> {
+  if (!isTauriRuntime()) {
+    return {
+      configured: false,
+      connected: false,
+      state: 'disconnected',
+      message: 'ntopng status is only available in the Tauri desktop runtime.',
+      pollingIntervalSeconds: 5,
+    };
+  }
+
+  return invoke<NtopngStatus>('get_ntopng_status');
 }
 
 // ── Scan history ──────────────────────────────────────────────────────────────

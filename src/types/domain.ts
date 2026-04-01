@@ -154,7 +154,35 @@ export interface CaptureStatus {
   canCapture: boolean;
   demoModeReason?: string;
   routerFlowConfigured: boolean;
+  ntopngConnected: boolean;
+  ntopngState: 'connected' | 'connecting' | 'disconnected' | 'error' | string;
+  ntopngMessage: string;
   message: string;
+}
+
+export interface NtopngConfigInput {
+  enabled: boolean;
+  baseUrl: string;
+  username: string;
+  password: string;
+  selectedIfid?: string;
+  pollingIntervalSeconds: number;
+  verifyTls: boolean;
+}
+
+export interface NtopngInterfaceSummary {
+  ifid: string;
+  name: string;
+}
+
+export interface NtopngStatus {
+  configured: boolean;
+  connected: boolean;
+  state: string;
+  message: string;
+  selectedIfid?: string;
+  pollingIntervalSeconds: number;
+  lastPollIso?: string;
 }
 
 export interface DashboardSnapshot {

@@ -14,6 +14,7 @@ export function OverviewPage({ bootstrap }: OverviewPageProps) {
   const { snapshot, captureStatus } = bootstrap;
   const topTalker = snapshot.devices.find((device) => device.id === snapshot.topTalkerId);
   const latestSpeed = snapshot.speedTests[0];
+  const ntopngActive = captureStatus.ntopngConnected;
 
   return (
     <div className="space-y-6">
@@ -33,9 +34,15 @@ export function OverviewPage({ bootstrap }: OverviewPageProps) {
           <section className="glass-panel p-6">
             <div className="metric-label">Inventory state</div>
             <h3 className="mt-2 font-display text-2xl font-semibold">Truthful discovery status</h3>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <span className={`rounded-full border px-3 py-1 text-[11px] uppercase tracking-[0.16em] ${ntopngActive ? 'border-cyan-300/40 bg-cyan-400/15 text-cyan-100' : 'border-line bg-white/5 text-muted'}`}>
+                {ntopngActive ? 'Live (ntopng)' : 'Traffic source: PulseLAN only'}
+              </span>
+            </div>
             <div className="mt-4 rounded-3xl border border-line bg-white/5 p-4">
               <div className="text-sm font-semibold text-text">{snapshot.inventoryMode === 'live' ? 'Live inventory available' : 'Demo inventory fallback'}</div>
               <div className="mt-1 text-sm text-muted">Last scan {formatTimestamp(snapshot.discoveryLastScanIso)}</div>
+              <div className="mt-1 text-sm text-muted">{captureStatus.ntopngMessage}</div>
             </div>
             {snapshot.discoveryWarnings.length > 0 ? (
               <div className="mt-4 rounded-3xl border border-amber-400/25 bg-amber-400/10 p-4 text-sm leading-6 text-amber-50">

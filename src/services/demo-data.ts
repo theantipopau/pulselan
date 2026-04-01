@@ -435,6 +435,9 @@ const captureStatus: CaptureStatus = {
   canCapture: false,
   demoModeReason: 'Npcap was not detected yet, so PulseLAN is showing a seeded demo snapshot.',
   routerFlowConfigured: false,
+  ntopngConnected: false,
+  ntopngState: 'disconnected',
+  ntopngMessage: 'ntopng is not configured in browser preview mode.',
   message: 'Install Npcap and grant capture permissions to enable live metadata capture on Windows.',
 };
 
